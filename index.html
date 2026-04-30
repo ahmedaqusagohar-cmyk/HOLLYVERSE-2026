@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HOLLYVERSE 2026 | Hollywood Craze in India</title>
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #03050b;
+            color: #f0f0f0;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.2s ease;
+        }
+
+        /* ===== 2026 PREMIUM DARK THEME ===== */
+        body.light-mode {
+            background-color: #fef9f0;
+            color: #121212;
+        }
+        body.light-mode .movie-card,
+        body.light-mode .timeline-item,
+        body.light-mode .sound-card,
+        body.light-mode .fan-card,
+        body.light-mode .why-card {
+            background: rgba(255, 255, 245, 0.92);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        body.light-mode nav {
+            background: rgba(255, 250, 240, 0.92);
+            backdrop-filter: blur(16px);
+        }
+        body.light-mode .hero::before {
+            opacity: 0.15;
+        }
+        body.light-mode .section-title {
+            color: #1f2a3e;
+            border-left-color: #e67e22;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0c14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f39c12;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            border-left: 6px solid #f5a623;
+            padding-left: 1.3rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff, #f5a623);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        body.light-mode .section-title {
+            background: linear-gradient(135deg, #1e1e2a, #e67e22);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        /* ---- immersive nav 2026 ---- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            background: rgba(3, 5, 11, 0.82);
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(245, 166, 35, 0.2);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(125deg, #F5A623, #FFD966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            color: #f5a623;
+            margin-right: 5px;
+        }
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        #searchInput {
+            padding: 0.7rem 1.2rem;
+            border-radius: 60px;
+            border: none;
+            background: #151e2c;
+            color: #fff;
+            width: 240px;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        #searchInput:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #f5a623;
+        }
+        body.light-mode #searchInput {
+            background: #e9e4dc;
+            color: #111;
+        }
+        .genre-filter select {
+            background: #151e2c;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 60px;
+            color: #f5a623;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .mode-toggle, .music-toggle {
+            background: rgba(245, 166, 35, 0.15);
+            border: 1px solid rgba(245,166,35,0.4);
+            padding: 0.6rem 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #f5a623;
+            transition: 0.2s;
+        }
+
+        /* ---- HERO 2026 CINEMATIC MONTAGE ---- */
+        .hero {
+            position: relative;
+            height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-backdrop {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 40%, #0a0e1a, #000000);
+            z-index: 0;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1535016120720-40c646be5580?q=80&w=2070&auto=format') center/cover;
+            opacity: 0.35;
+            filter: blur(5px) brightness(0.6);
+            z-index: 0;
+            animation: slowZoom 18s infinite alternate;
+        }
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            animation: fadeUp 1s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFF9E6, #f5a623);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            font-weight: 500;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(35px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* ---- MOVIE CARDS (NETFLIX PREMIUM VIBE) ---- */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+        .movie-card {
+            background: rgba(16, 20, 30, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.6);
+            border: 1px solid rgba(245,166,35,0.2);
+            position: relative;
+        }
+        .movie-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 40px -12px rgba(245,166,35,0.3);
+            border-color: rgba(245,166,35,0.6);
+        }
+        .poster {
+            position: relative;
+            height: 340px;
+            overflow: hidden;
+        }
+        .poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .movie-card:hover .poster img {
+            transform: scale(1.06);
+        }
+        .poster::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #000000cc, transparent 60%);
+        }
+        .movie-info {
+            padding: 1rem 1rem 1.2rem;
+        }
+        .movie-title {
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+        .rating {
+            color: #f5a623;
+            margin: 0.4rem 0;
+            font-weight: 600;
+        }
+        .synopsis {
+            font-size: 0.75rem;
+            opacity: 0;
+            max-height: 0;
+            transition: 0.2s ease;
+            line-height: 1.4;
+        }
+        .movie-card:hover .synopsis {
+            opacity: 1;
+            max-height: 90px;
+            margin-top: 8px;
+        }
+        .trailer-btn {
+            margin-top: 12px;
+            background: #f5a623;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #0a0c14;
+        }
+        .trailer-btn:hover {
+            background: #ffbc4a;
+            transform: scale(0.97);
+        }
+        .bookmark-icon {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-size: 1.5rem;
+            color: #f5bc70;
+            z-index: 15;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            border-radius: 30px;
+            padding: 5px 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* TIMELINE 2026 INTERACTIVE */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            background: #0f131fcc;
+            backdrop-filter: blur(5px);
+            border-radius: 28px;
+            padding: 1.4rem 1.8rem;
+            transition: 0.2s;
+            border-left: 8px solid #f5a623;
+        }
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 800;
+            min-width: 150px;
+            background: linear-gradient(125deg, #f5a623, #ffdf8c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .timeline-desc {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* WHY CARDS */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.8rem;
+        }
+        .why-card {
+            background: #11161f;
+            border-radius: 28px;
+            padding: 1.6rem;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .why-card i {
+            font-size: 2.2rem;
+            color: #f5a623;
+            margin-bottom: 1rem;
+        }
+
+        /* SOUNDTRACK */
+        .sound-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .sound-card {
+            background: #0f141fcc;
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 1.2rem;
+            flex: 1 1 200px;
+            text-align: center;
+        }
+        .preview-btn {
+            background: #292e3e;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #f5a623;
+            margin-top: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* FAN ZONE 2026 */
+        .fan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+        }
+        .fan-card {
+            background: #0f141f;
+            border-radius: 28px;
+            padding: 1.4rem;
+        }
+        input, textarea, select {
+            background: #1e2533;
+            border: none;
+            padding: 0.6rem;
+            border-radius: 40px;
+            color: white;
+            width: 100%;
+            margin: 8px 0;
+        }
+        body.light-mode input, body.light-mode textarea, body.light-mode select {
+            background: #e9e2d4;
+            color: #1a1a1a;
+        }
+        button {
+            background: #f5a623;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal iframe {
+            width: 80%;
+            height: 65%;
+            border-radius: 28px;
+        }
+        .close-modal {
+            position: absolute;
+            top: 30px; right: 40px;
+            font-size: 2rem;
+            color: #f5a623;
+            cursor: pointer;
+        }
+        footer {
+            background: #020408;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            border-top: 1px solid #f5a62330;
+        }
+        @media (max-width: 760px) {
+            .hero h1 { font-size: 2.8rem; }
+            .timeline-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .timeline-year { font-size: 1.5rem; }
+            .container { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO ASSETS (2026 CINEMATIC ORCHESTRAL) -->
+    <audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio>
+    <audio id="clickSound" src="https://www.soundjay.com/misc/sounds/button-click-01.mp3" preload="auto"></audio>
+    <audio id="hoverSound" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" preload="auto"></audio>
+
+    <nav>
+        <div class="logo"><i class="fas fa-clapperboard"></i> HOLLYVERSE 2026</div>
+        <div class="nav-controls">
+            <input type="text" id="searchInput" placeholder="🔍 Search epic movies...">
+            <div class="genre-filter">
+                <select id="genreFilter">
+                    <option value="all">🎭 All Genres</option>
+                    <option value="Action">⚡ Action</option>
+                    <option value="Romance">💖 Romance</option>
+                    <option value="Sci-Fi">🚀 Sci-Fi</option>
+                    <option value="Thriller">🔪 Thriller</option>
+                </select>
+            </div>
+            <button class="music-toggle" id="musicToggleBtn"><i class="fas fa-headphones"></i> 🎵</button>
+            <button class="mode-toggle" id="darkModeToggle"><i class="fas fa-sun"></i></button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-backdrop"></div>
+        <div class="hero-content">
+            <h1>Welcome to Hollywood World 🎥</h1>
+            <p>Action. Emotion. Adventure. Legends of Cinema — 2026 Edition</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- BEST HOLLYWOOD MOVIES SECTION (2026 Collection) -->
+        <section>
+            <div class="section-title">🏆 Best Hollywood Movies • 2026 Icons</div>
+            <div class="movie-grid" id="movieGrid"></div>
+        </section>
+
+        <!-- HOLLYWOOD CRAZE IN INDIA TIMELINE (2026 VISION) -->
+        <section>
+            <div class="section-title">📈 Hollywood Craze in India • The Evolution</div>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-year">2000–2010</div><div class="timeline-desc">📺 TV & DVD era — Hollywood dubbed movies became family entertainers. Rise of action heroes.</div></div>
+                <div class="timeline-item"><div class="timeline-year">2010–2015</div><div class="timeline-desc">🏢 Multiplex Cinema Boom — IMAX & English blockbusters shatter box office.</div></div>
+                <div class="timeline-item"><div class="timeline-year">2016–2019</div><div class="timeline-desc">🦸 Marvel & Franchise Dominance — Endgame mania, midnight fan celebrations across India.</div></div>
+                <div class="timeline-item"><div class="timeline-year">2020–2022</div><div class="timeline-desc">☁️ OTT Explosion — Netflix, Prime, Hotstar made Hollywood accessible in every town.</div></div>
+                <div class="timeline-item"><div class="timeline-year">2023–2026</div><div class="timeline-desc">🌍 Global Indian Fandom — Fan theories, cinematic universes, and India as key market for premieres.</div></div>
+            </div>
+        </section>
+
+        <!-- WHY INDIA LOVES HOLLYWOOD -->
+        <section>
+            <div class="section-title">💡 Why India Loves Hollywood</div>
+            <div class="why-grid">
+                <div class="why-card"><i class="fas fa-eye"></i><h3>High-budget VFX</h3><p>Visual spectacles beyond imagination</p></div>
+                <div class="why-card"><i class="fas fa-mask"></i><h3>Superhero Universe</h3><p>Marvel / DC mania across generations</p></div>
+                <div class="why-card"><i class="fas fa-globe-asia"></i><h3>Global Storytelling</h3><p>Universal emotions + epic arcs</p></div>
+                <div class="why-card"><i class="fas fa-fist-raised"></i><h3>Action-packed</h3><p>Non-stop thrills & iconic set pieces</p></div>
+                <div class="why-card"><i class="fas fa-users"></i><h3>Fan Communities</h3><p>Cosplay, edits, and fan theories unite India</p></div>
+            </div>
+        </section>
+
+        <!-- SOUNDTRACK SECTION 2026 -->
+        <section>
+            <div class="section-title">🎶 Iconic Hollywood OSTs • Feel the Score</div>
+            <div class="sound-grid" id="soundtrackGrid"></div>
+        </section>
+
+        <!-- FAN ZONE (2026 INTERACTIVE) -->
+        <section>
+            <div class="section-title">✨ Fan Zone • Your Voice Matters</div>
+            <div class="fan-grid">
+                <div class="fan-card"><i class="fas fa-star"></i><h3>⭐ Rate a Movie</h3><input type="text" id="movieRateName" placeholder="Movie name"><input type="number" id="movieRateVal" placeholder="Rating 1-10"><button id="submitRatingBtn">Submit</button><p id="ratingFeedback"></p></div>
+                <div class="fan-card"><i class="fas fa-poll"></i><h3>🎬 Favorite Movie Poll</h3><select id="pollSelect"><option>Avengers: Endgame</option><option>Interstellar</option><option>The Dark Knight</option><option>Titanic</option></select><button id="voteBtn">Vote Now</button><p id="pollResult"></p></div>
+                <div class="fan-card"><i class="fas fa-comment-dots"></i><h3>📝 Review Hub</h3><textarea id="reviewText" rows="2" placeholder="Your Hollywood thoughts..."></textarea><button id="postReviewBtn">Post Review</button><div id="reviewsList" style="margin-top:10px; font-size:0.75rem;"></div></div>
+                <div class="fan-card"><i class="fas fa-gift"></i><h3>🎁 Recommend a Movie</h3><input type="text" id="recMovie" placeholder="Your suggestion"><button id="recBtn">Recommend</button><div id="recFeedback"></div></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>🎬 Where Hollywood Meets Indian Fandom — HOLLYVERSE 2026 • Cinematic Immersion</p>
+    </footer>
+
+    <div id="trailerModal" class="modal"><span class="close-modal">&times;</span><iframe id="trailerIframe" src="" frameborder="0" allowfullscreen></iframe></div>
+
+    <script>
+        // MOVIES DATABASE 2026 (Inception removed)
+        const movies = [
+            { title: "Avengers: Endgame", genre: "Action", rating: 8.4, synopsis: "Epic saga conclusion. Avengers unite to reverse the snap.", trailer: "https://www.youtube.com/embed/TcMBFSGVi1c", poster: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg" },
+            { title: "Titanic", genre: "Romance", rating: 7.9, synopsis: "Timeless love story aboard the ship of dreams.", trailer: "https://www.youtube.com/embed/kVrqfYjkTdQ", poster: "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg" },
+            { title: "Interstellar", genre: "Sci-Fi", rating: 8.6, synopsis: "A voyage through a wormhole to save humanity.", trailer: "https://www.youtube.com/embed/zSWdZVtXT7E", poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" },
+            { title: "The Dark Knight", genre: "Thriller", rating: 9.0, synopsis: "Batman vs Joker. A timeless masterpiece.", trailer: "https://www.youtube.com/embed/EXeTwQWrcwY", poster: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" },
+            { title: "Spider-Man: No Way Home", genre: "Action", rating: 8.2, synopsis: "Multiverse mayhem. Three generations unite.", trailer: "https://www.youtube.com/embed/JfVOs4VSpmA", poster: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg" }
+        ];
+
+        let bookmarked = JSON.parse(localStorage.getItem("bookmarks2026") || "[]");
+        
+        function playClick() { document.getElementById("clickSound").play().catch(e=>{}); }
+        function playHover() { document.getElementById("hoverSound").play().catch(e=>{}); }
+
+        function renderMovies(filterGenre = "all", searchTerm = "") {
+            const grid = document.getElementById("movieGrid");
+            let filtered = movies.filter(m => (filterGenre === "all" || m.genre === filterGenre) && m.title.toLowerCase().includes(searchTerm.toLowerCase()));
+            if(filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem;">🎬 No movies found. Explore other genres!</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(m => `
+                <div class="movie-card" data-title="${m.title}">
+                    <div class="bookmark-icon" data-title="${m.title}"><i class="${bookmarked.includes(m.title) ? 'fas fa-bookmark' : 'far fa-bookmark'}"></i></div>
+                    <div class="poster"><img src="${m.poster}" alt="${m.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450?text=Poster'"></div>
+                    <div class="movie-info">
+                        <div class="movie-title">${m.title}</div>
+                        <div class="rating"><i class="fas fa-star"></i> ${m.rating}/10</div>
+                        <div class="synopsis">✨ ${m.synopsis}</div>
+                        <button class="trailer-btn" data-trailer="${m.trailer}">▶ Watch Trailer</button>
+                    </div>
+                </div>
+            `).join("");
+            attachTrailerEvents();
+            attachBookmarkEvents();
+        }
+
+        function attachTrailerEvents() {
+            document.querySelectorAll(".trailer-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    playClick();
+                    const trailerUrl = btn.getAttribute("data-trailer");
+                    document.getElementById("trailerIframe").src = trailerUrl;
+                    document.getElementById("trailerModal").style.display = "flex";
+                });
+            });
+        }
+        function attachBookmarkEvents() {
+            document.querySelectorAll(".bookmark-icon").forEach(icon => {
+                icon.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    playClick();
+                    const title = icon.getAttribute("data-title");
+                    if(bookmarked.includes(title)) {
+                        bookmarked = bookmarked.filter(t => t !== title);
+                    } else { bookmarked.push(title); }
+                    localStorage.setItem("bookmarks2026", JSON.stringify(bookmarked));
+                    renderMovies(document.getElementById("genreFilter").value, document.getElementById("searchInput").value);
+                });
+            });
+        }
+
+        // SOUNDTRACK 2026
+        const ostLibrary = [
+            { name: "Interstellar - First Step", category: "Sci-Fi", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+            { name: "Time (Inception Legacy)", category: "Emotional", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+            { name: "Avengers Main Theme", category: "Action", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+            { name: "Adventure Awaits (Epic)", category: "Adventure", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" }
+        ];
+        function renderOST() {
+            const container = document.getElementById("soundtrackGrid");
+            container.innerHTML = ostLibrary.map(ost => `
+                <div class="sound-card"><i class="fas fa-music"></i><h4>${ost.name}</h4><p>🎧 ${ost.category}</p><button class="preview-btn" data-url="${ost.url}">▶ Preview 15s</button></div>
+            `).join("");
+            document.querySelectorAll(".preview-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    playClick();
+                    let audio = new Audio(btn.getAttribute("data-url"));
+                    audio.play().catch(e=>console.log);
+                    setTimeout(() => audio.pause(), 12000);
+                });
+            });
+        }
+
+        // FAN ZONE FUNCTIONS
+        let reviews = [];
+        document.getElementById("submitRatingBtn")?.addEventListener("click",()=>{
+            playClick();
+            let name = document.getElementById("movieRateName").value;
+            let val = document.getElementById("movieRateVal").value;
+            if(name && val) document.getElementById("ratingFeedback").innerHTML = `⭐ Rated ${val}/10 for "${name}"! Thanks.`;
+            else document.getElementById("ratingFeedback").innerHTML = "❌ Fill both fields";
+        });
+        document.getElementById("voteBtn")?.addEventListener("click",()=>{
+            playClick();
+            let selected = document.getElementById("pollSelect").value;
+            document.getElementById("pollResult").innerHTML = `❤️ Voted for "${selected}" — Fan favorite rising!`;
+        });
+        document.getElementById("postReviewBtn")?.addEventListener("click",()=>{
+            let rev = document.getElementById("reviewText").value;
+            if(rev) reviews.unshift(rev);
+            document.getElementById("reviewsList").innerHTML = reviews.slice(0,3).map(r=>`<div>🎬 ${r}</div>`).join("");
+            document.getElementById("reviewText").value = "";
+            playClick();
+        });
+        document.getElementById("recBtn")?.addEventListener("click",()=>{
+            let rec = document.getElementById("recMovie").value;
+            if(rec) document.getElementById("recFeedback").innerHTML = `✅ "${rec}" recommended to the community!`;
+            playClick();
+        });
+
+        // MUSIC TOGGLE & LIGHT MODE
+        const bgAudio = document.getElementById("bgMusic");
+        let musicPlaying = false;
+        document.getElementById("musicToggleBtn").addEventListener("click", () => {
+            playClick();
+            if(musicPlaying) { bgAudio.pause(); musicPlaying=false; document.getElementById("musicToggleBtn").innerHTML = '<i class="fas fa-music"></i> 🎵';}
+            else { bgAudio.play().catch(e=>console.log); musicPlaying=true; document.getElementById("musicToggleBtn").innerHTML = '<i class="fas fa-stop"></i> ⏸';}
+        });
+        document.getElementById("darkModeToggle").addEventListener("click",()=>{
+            playClick();
+            document.body.classList.toggle("light-mode");
+        });
+        document.getElementById("searchInput").addEventListener("input", (e)=>{ renderMovies(document.getElementById("genreFilter").value, e.target.value); playHover(); });
+        document.getElementById("genreFilter").addEventListener("change", (e)=>{ renderMovies(e.target.value, document.getElementById("searchInput").value); playClick(); });
+        
+        // modal close
+        document.querySelector(".close-modal").addEventListener("click",()=>{ document.getElementById("trailerModal").style.display = "none"; document.getElementById("trailerIframe").src = ""; playClick(); });
+        window.onclick = (e) => {if(e.target === document.getElementById("trailerModal")){ document.getElementById("trailerModal").style.display="none"; document.getElementById("trailerIframe").src="";}};
+        
+        // hover effects on interactive elements
+        document.querySelectorAll(".movie-card, button, .timeline-item, .sound-card, .why-card").forEach(el => el.addEventListener("mouseenter", ()=> playHover()));
+        
+        // INIT 2026
+        renderMovies();
+        renderOST();
+    </script>
+</body>
+</html>
